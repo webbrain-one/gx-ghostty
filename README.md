@@ -127,6 +127,14 @@ crabtail.sh                  # most recent session
 crabtail.sh my-session       # by /name (partial match)
 ```
 
+## Codex CLI
+
+When running `gx` from within a Codex CLI session, the default `workspace-write` sandbox blocks the required mach services (`accessibility.ipc`, `HIServer`, `appleevents.ipc`), causing `gx` to fail.
+
+**Workaround**: Disable the sandbox for the session by setting `sandbox_mode = "danger-full-access"` in `~/.codex/config.toml`, or passing `--sandbox danger-full-access` on the command line.
+
+Note: `gx` works fine when **targeting** a Codex terminal from an unsandboxed caller.
+
 ## Design
 
 - **No daemon.** No background process, no socket, no state between invocations.
